@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WedVision - Clear Customer Journey</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #ff7ad9 0, #2a0845 40%, #050010 100%);
+            color: #fff;
+            min-height: 100vh;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            background: rgba(5, 0, 16, 0.92);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.7rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-weight: 800;
+            font-size: 1.3rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff4ba8, #ffb3f5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        nav li a {
+            font-size: 0.95rem;
+            padding: 0.4rem 0.7rem;
+            border-radius: 999px;
+            transition: background 0.2s, color 0.2s, transform 0.1s;
+        }
+
+        nav li a:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary,
+        .btn-outline,
+        .btn-ghost {
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            padding: 0.55rem 1.3rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: transform 0.15s, box-shadow 0.15s, background 0.2s, color 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff4ba8, #ff8ad6);
+            color: #fff;
+            box-shadow: 0 0 18px rgba(255, 109, 190, 0.65);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: 0 0 25px rgba(255, 109, 190, 0.9);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            color: #fff;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: #fff;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        section {
+            padding: 3.5rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+        }
+
+        .section-subtitle {
+            opacity: 0.85;
+            margin-bottom: 2rem;
+            font-size: 0.98rem;
+        }
+
+        /* Hero */
+        .hero {
+            padding-top: 2.5rem;
+            padding-bottom: 3rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 2.4rem;
+            line-height: 1.25;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-highlight {
+            background: linear-gradient(135deg, #ffb3f5, #ffd3a5);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-text {
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-note {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .hero-card {
+            border-radius: 1.5rem;
+            padding: 1.4rem;
+            background: radial-gradient(circle at top left, rgba(255, 109, 190, 0.18), rgba(0, 0, 0, 0.8));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(12, 246, 176, 0.15);
+            border: 1px solid rgba(12, 246, 176, 0.4);
+            font-size: 0.78rem;
+            color: #adffe0;
+        }
+
+        .hero-progress-wrap {
+            margin-top: 0.5rem;
+        }
+
+        .hero-progress-bar {
+            position: relative;
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.07);
+            overflow: hidden;
+        }
+
+        .hero-progress-fill {
+            position: absolute;
+            inset: 0;
+            width: 70%;
+            background: linear-gradient(90deg, #ff4ba8, #ffcf71);
+        }
+
+        .hero-progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            opacity: 0.85;
+            margin-top: 0.4rem;
+        }
+
+        /* How it works */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .step-card {
+            background: rgba(10, 0, 35, 0.85);
+            border-radius: 1.3rem;
+            padding: 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s, border 0.15s, background 0.2s;
+            position: relative;
+        }
+
+        .step-card::before {
+            content: attr(data-step);
+            position: absolute;
+            top: 0.9rem;
+            left: 0.95rem;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .step-card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .step-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .step-card p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        .step-card.active {
+            background: radial-gradient(circle at top, rgba(255, 109, 190, 0.3), rgba(10, 0, 35, 0.96));
+            border-color: rgba(255, 160, 220, 0.95);
+            box-shadow: 0 0 22px rgba(255, 109, 190, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .step-details {
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr);
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .step-details-box {
+            background: rgba(3, 0, 20, 0.9);
+            border-radius: 1.3rem;
+            padding: 1.3rem 1.4rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            min-height: 160px;
+        }
+
+        .step-details-title {
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .step-details-text {
+            font-size: 0.92rem;
+            opacity: 0.9;
+            margin-bottom: 0.6rem;
+        }
+
+        .step-details-list {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            list-style: disc;
+            padding-left: 1rem;
+        }
+
+        .step-details-highlight {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 0.7rem;
+        }
+
+        /* Journey */
+        .journey-wrapper {
+            background: radial-gradient(circle at top left, rgba(255, 109, 190, 0.25), rgba(3, 0, 20, 0.95));
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 1.5rem 1.5rem 1.7rem;
+        }
+
+        .journey-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .journey-step-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .journey-pill {
+            font-size: 0.8rem;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            opacity: 0.9;
+        }
+
+        .journey-progress-track {
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .journey-progress-inner {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ffcf71, #ff4ba8);
+            transition: width 0.25s ease-out;
+        }
+
+        .journey-content {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+            gap: 1.2rem;
+        }
+
+        .journey-title {
+            font-size: 1.15rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .journey-text {
+            opacity: 0.9;
+            font-size: 0.9rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .journey-bullets {
+            font-size: 0.88rem;
+            opacity: 0.9;
+            list-style: disc;
+            padding-left: 1rem;
+        }
+
+        .journey-buttons {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .journey-mock {
+            background: rgba(4, 0, 25, 0.9);
+            border-radius: 1.1rem;
+            padding: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .journey-mock-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .journey-mock-pill {
+            font-size: 0.78rem;
+            padding: 0.15rem 0.55rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .journey-mock-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.45rem 0;
+            font-size: 0.85rem;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .journey-mock-row:last-child {
+            border-bottom: none;
+        }
+
+        .badge-soft {
+            font-size: 0.75rem;
+            padding: 0.1rem 0.45rem;
+            border-radius: 999px;
+            background: rgba(12, 246, 176, 0.12);
+            border: 1px solid rgba(12, 246, 176, 0.45);
+            color: #adffe0;
+        }
+
+        /* Features & Testimonials */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .feature-card {
+            background: rgba(4, 0, 25, 0.9);
+            border-radius: 1.2rem;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 0.9rem;
+        }
+
+        .feature-card span {
+            display: inline-block;
+            font-size: 1.6rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .testimonial-card {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 1.1rem;
+            padding: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.86rem;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .testimonial-stars {
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            color: #ffd37a;
+        }
+
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 1.3rem 0 1.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid,
+            .step-details,
+            .journey-content,
+            .features-grid,
+            .testimonials {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 1.8rem;
+            }
+
+            .hero-title {
+                font-size: 1.9rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .steps-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container navbar">
+        <div class="logo">
+            <div class="logo-icon">♥</div>
+            <span>WedVision</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#journey">Customer Journey</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><button class="btn-primary" onclick="scrollToSection('journey')">Get Started</button></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section id="home" class="hero">
+    <div class="container hero-grid">
+        <div>
+            <h1 class="hero-title">
+                Plan your wedding
+                <span class="hero-highlight">with less stress and more joy</span>
+            </h1>
+            <p class="hero-text">
+                WedVision is a digital platform that connects couples with verified wedding vendors in one place.
+                Discover venues, photographers, florists, planners, and more – and manage everything step-by-step.
+            </p>
+            <div class="hero-actions">
+                <button class="btn-primary" onclick="scrollToSection('how-it-works')">See How It Works</button>
+                <button class="btn-outline" onclick="scrollToSection('journey')">View Customer Journey</button>
+            </div>
+            <p class="hero-note">
+                ✓ Unified platform • ✓ Transparent pricing • ✓ Trusted vendors
+            </p>
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-card-header">
+                <div>
+                    <div style="font-size:0.8rem; opacity:0.8;">Demo Dashboard</div>
+                    <div style="font-size:0.95rem; font-weight:600;">Real customer journey through WedVision</div>
+                </div>
+                <div class="hero-badge">
+                    <span>⚡</span> 40% faster planning
+                </div>
+            </div>
+            <div class="hero-progress-wrap">
+                <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:0.25rem;">
+                    <span>Venue booking</span>
+                    <span>3 / 4 steps completed</span>
+                </div>
+                <div class="hero-progress-bar">
+                    <div class="hero-progress-fill"></div>
+                </div>
+                <div class="hero-progress-labels">
+                    <span>Search</span>
+                    <span>Chat</span>
+                    <span>Compare</span>
+                    <span>Book</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="how-it-works">
+    <div class="container">
+        <h2 class="section-title">How WedVision Works</h2>
+        <p class="section-subtitle">
+            Three simple steps that explain the full journey from first visit to confirmed booking.
+        </p>
+
+        <div class="steps-grid">
+            <div class="step-card active" data-step="Step 1" data-step-id="0">
+                <div class="step-card-icon">🔍</div>
+                <h3>Search & Explore</h3>
+                <p>
+                    Discover hundreds of verified vendors by city, budget, and category:
+                    venues, photography, décor, catering, and more.
+                </p>
+            </div>
+            <div class="step-card" data-step="Step 2" data-step-id="1">
+                <div class="step-card-icon">💬</div>
+                <h3>Compare & Chat</h3>
+                <p>
+                    Compare prices and reviews, then message vendors directly or request instant quotes inside the platform.
+                </p>
+            </div>
+            <div class="step-card" data-step="Step 3" data-step-id="2">
+                <div class="step-card-icon">✅</div>
+                <h3>Book with Confidence</h3>
+                <p>
+                    Pay safely, receive booking confirmation, and track every detail from your personal dashboard.
+                </p>
+            </div>
+        </div>
+
+        <div class="step-details">
+            <div class="step-details-box">
+                <div class="step-details-title" id="stepDetailsTitle">
+                    1. Search & Explore
+                </div>
+                <div class="step-details-text" id="stepDetailsText">
+                    When a customer lands on WedVision, they immediately see the main categories
+                    (venues, photography, bridal services…). Filters help them choose city, date, and budget.
+                </div>
+                <ul class="step-details-list" id="stepDetailsList">
+                    <li>Real images and galleries for each vendor.</li>
+                    <li>Clear packages and starting prices before chatting.</li>
+                    <li>Availability shown for the selected wedding date.</li>
+                </ul>
+                <p class="step-details-highlight" id="stepDetailsHighlight">
+                    Example: “Nora & Adam” select Jeddah and a 30,000 SAR venue budget,
+                    and instantly see options that fit them.
+                </p>
+            </div>
+
+            <div class="step-details-box">
+                <div class="step-details-title">Why is the journey clear?</div>
+                <p class="step-details-text">
+                    The customer flow is structured logically:
+                    <strong>1) Discover</strong> → <strong>2) Connect</strong> → <strong>3) Book</strong>.
+                    Each phase has a clear call-to-action button that leads to the next step.
+                </p>
+                <ul class="step-details-list">
+                    <li>Buttons like “Start Chat”, “View Packages”, “Confirm Booking”.</li>
+                    <li>Every screen links to the journey, not just static information.</li>
+                    <li>The customer always knows: Where am I now? What’s next?</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="journey">
+    <div class="container">
+        <h2 class="section-title">Interactive Customer Journey</h2>
+        <p class="section-subtitle">
+            Click <strong>Next</strong> to see how a customer moves through WedVision from start to finish.
+        </p>
+
+        <div class="journey-wrapper">
+            <div class="journey-header">
+                <div class="journey-step-label" id="journeyStepLabel">Step 1 of 4</div>
+                <div class="journey-pill" id="journeyPhaseLabel">Phase: Discovering the platform</div>
+            </div>
+
+            <div class="journey-progress-track">
+                <div class="journey-progress-inner" id="journeyProgress"></div>
+            </div>
+
+            <div class="journey-content">
+                <div>
+                    <h3 class="journey-title" id="journeyTitle">Landing on the homepage</h3>
+                    <p class="journey-text" id="journeyText">
+                        The customer arrives via Google search or a friend’s recommendation.
+                        They see the WedVision brand, a clear message “Plan less. Celebrate more.” and a “Get Started” button.
+                    </p>
+                    <ul class="journey-bullets" id="journeyBullets">
+                        <li>Information is clean, not overwhelming.</li>
+                        <li>Clear buttons for signing up, exploring venues, and learning how it works.</li>
+                        <li>The user feels there is a guided flow to start planning.</li>
+                    </ul>
+
+                    <div class="journey-buttons">
+                        <button class="btn-ghost" id="prevJourneyBtn" disabled>Previous</button>
+                        <button class="btn-primary" id="nextJourneyBtn">Next</button>
+                    </div>
+                </div>
+
+                <div class="journey-mock">
+                    <div class="journey-mock-header">
+                        <div style="font-size:0.85rem; opacity:0.9;">Customer screen preview</div>
+                        <div class="journey-mock-pill" id="journeyMockTag">Homepage</div>
+                    </div>
+                    <div class="journey-mock-row">
+                        <span>🔍 City</span>
+                        <span class="badge-soft">Riyadh • Jeddah • Dammam</span>
+                    </div>
+                    <div class="journey-mock-row">
+                        <span>📅 Wedding date</span>
+                        <span id="journeyMockDate">Not selected yet</span>
+                    </div>
+                    <div class="journey-mock-row">
+                        <span>💰 Budget range</span>
+                        <span id="journeyMockBudget">20,000 – 50,000 SAR</span>
+                    </div>
+                    <div class="journey-mock-row">
+                        <span>📨 Request status</span>
+                        <span id="journeyMockStatus">Not started</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="features">
+    <div class="container">
+        <h2 class="section-title">Features that Add Real Value</h2>
+        <p class="section-subtitle">
+            WedVision is more than a vendor list; it’s a full system that simplifies communication, tracking, and secure payments.
+        </p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <span>🤖</span>
+                <h3 style="margin-bottom:0.2rem; font-size:1rem;">Smart recommendations</h3>
+                <p>
+                    The system suggests venues and services based on the couple’s taste, budget, and wedding date.
+                </p>
+            </div>
+            <div class="feature-card">
+                <span>💳</span>
+                <h3 style="margin-bottom:0.2rem; font-size:1rem;">Secure payments</h3>
+                <p>
+                    Customers can pay deposits or full amounts through the platform with instant digital receipts.
+                </p>
+            </div>
+            <div class="feature-card">
+                <span>📊</span>
+                <h3 style="margin-bottom:0.2rem; font-size:1rem;">Single dashboard</h3>
+                <p>
+                    Contracts, messages, bookings, and timelines – everything is managed from one clean dashboard.
+                </p>
+            </div>
+        </div>
+
+        <h3 style="margin-bottom:0.8rem;">What our couples say</h3>
+        <div class="testimonials">
+            <div class="testimonial-card">
+                <div class="testimonial-name">Nora & Adam</div>
+                <div class="testimonial-stars">★★★★★</div>
+                <p>
+                    “We booked the venue, photographer, and décor from the same platform.
+                    No need to juggle WhatsApp, calls, and social media – everything was guided step by step.”
+                </p>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-name">Sara</div>
+                <div class="testimonial-stars">★★★★★</div>
+                <p>
+                    “I loved the transparent pricing and real reviews. It felt like using a professional system, not random accounts.”
+                </p>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-name">Omar & Layla</div>
+                <div class="testimonial-stars">★★★★☆</div>
+                <p>
+                    “The journey was super simple. From landing on the site to receiving booking confirmation only took minutes.”
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <h2 class="section-title">Ready to turn WedVision into a real product?</h2>
+        <p class="section-subtitle">
+            This is a front-end concept only. You can adapt the text, colors, and connect real forms for sign-up,
+            vendor onboarding, or contact based on your project needs.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.8rem;">
+            <button class="btn-primary" onclick="alert('Here you could connect a real sign-up or WhatsApp link.')">
+                Try demo contact button
+            </button>
+            <button class="btn-outline" onclick="scrollToSection('home')">
+                Back to top
+            </button>
+        </div>
+    </div>
+</section>
+
+<footer>
+    WedVision © 2025 – Interactive prototype showing a clear customer journey from first visit to booking.
+</footer>
+
+<script>
+    function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    // How it works data
+    const stepsData = [
+        {
+            title: "1. Search & Explore",
+            text: "First, the customer chooses city, service type, and preferred wedding date. A list of matching vendors appears instantly.",
+            list: [
+                "Advanced filters by price, location, and availability.",
+                "Photo and video gallery for each vendor.",
+                "Key info such as capacity, packages, and venue style."
+            ],
+            highlight: "At this stage, no account is required – the user can freely explore, which encourages them to continue."
+        },
+        {
+            title: "2. Compare & Chat",
+            text: "After shortlisting favorite vendors, the customer compares them and starts chats directly inside WedVision.",
+            list: [
+                "Send messages or quote requests with one click.",
+                "Receive all replies in a unified inbox.",
+                "Share vendor links easily with partner or family."
+            ],
+            highlight: "No need to switch between WhatsApp, Instagram, and phone calls – everything is centralized."
+        },
+        {
+            title: "3. Book with Confidence",
+            text: "Once the couple chooses their ideal vendor, they hit “Confirm booking” and complete payment securely.",
+            list: [
+                "Pay deposit or full amount via secure payment gateway.",
+                "Receive digital contract and email confirmation.",
+                "Track and modify booking from the dashboard."
+            ],
+            highlight: "The online journey ends here – and the real-life wedding preparation begins, with less stress."
+        }
+    ];
+
+    const stepCards = document.querySelectorAll(".step-card");
+    const stepDetailsTitle = document.getElementById("stepDetailsTitle");
+    const stepDetailsText = document.getElementById("stepDetailsText");
+    const stepDetailsList = document.getElementById("stepDetailsList");
+    const stepDetailsHighlight = document.getElementById("stepDetailsHighlight");
+
+    stepCards.forEach(card => {
+        card.addEventListener("click", () => {
+            const stepId = parseInt(card.getAttribute("data-step-id"), 10);
+            stepCards.forEach(c => c.classList.remove("active"));
+            card.classList.add("active");
+
+            const data = stepsData[stepId];
+            if (data) {
+                stepDetailsTitle.textContent = data.title;
+                stepDetailsText.textContent = data.text;
+
+                stepDetailsList.innerHTML = "";
+                data.list.forEach(item => {
+                    const li = document.createElement("li");
+                    li.textContent = item;
+                    stepDetailsList.appendChild(li);
+                });
+
+                stepDetailsHighlight.textContent = data.highlight;
+            }
+        });
+    });
+
+    // Customer journey data
+    const journeySteps = [
+        {
+            phase: "Phase: Discovering the platform",
+            title: "Landing on the homepage",
+            text: "The customer discovers WedVision, reads the core value, and decides to explore.",
+            bullets: [
+                "Reads key benefits in less than 10 seconds.",
+                "Sees “See how it works” and “Get started” buttons.",
+                "Feels the platform is easier than traditional searching."
+            ],
+            mockTag: "Homepage",
+            mockDate: "Not selected yet",
+            mockBudget: "20,000 – 50,000 SAR",
+            mockStatus: "Not started"
+        },
+        {
+            phase: "Phase: Choosing services",
+            title: "Selecting city, date, and services",
+            text: "After clicking “Get started”, the customer lands on the search page and sets preferences.",
+            bullets: [
+                "Chooses city and wedding date.",
+                "Sets approximate budget.",
+                "Selects service type: venues, photography, décor…"
+            ],
+            mockTag: "Venue search",
+            mockDate: "17 / 10 / 2025",
+            mockBudget: "Up to 40,000 SAR",
+            mockStatus: "Looking for best match"
+        },
+        {
+            phase: "Phase: Comparing & messaging",
+            title: "Sending quote requests",
+            text: "The customer adds three venues to favorites and sends the same quote request to all.",
+            bullets: [
+                "Receives all replies in one inbox.",
+                "Compares pricing, images, and reviews.",
+                "Asks about customization like colors and guest count."
+            ],
+            mockTag: "Messages",
+            mockDate: "Date stored in system",
+            mockBudget: "40,000 SAR",
+            mockStatus: "Waiting for vendor replies"
+        },
+        {
+            phase: "Phase: Booking & confirmation",
+            title: "Confirming booking and paying",
+            text: "After picking the best vendor, the customer confirms booking and pays online.",
+            bullets: [
+                "Pays a 30% deposit securely.",
+                "Receives digital contract and confirmation email.",
+                "Can return to dashboard anytime to review details."
+            ],
+            mockTag: "Confirmed booking",
+            mockDate: "17 / 10 / 2025",
+            mockBudget: "40,000 SAR",
+            mockStatus: "Paid • Booking confirmed"
+        }
+    ];
+
+    let currentJourneyIndex = 0;
+    const journeyStepLabel = document.getElementById("journeyStepLabel");
+    const journeyPhaseLabel = document.getElementById("journeyPhaseLabel");
+    const journeyTitle = document.getElementById("journeyTitle");
+    const journeyText = document.getElementById("journeyText");
+    const journeyBullets = document.getElementById("journeyBullets");
+    const journeyMockTag = document.getElementById("journeyMockTag");
+    const journeyMockDate = document.getElementById("journeyMockDate");
+    const journeyMockBudget = document.getElementById("journeyMockBudget");
+    const journeyMockStatus = document.getElementById("journeyMockStatus");
+    const journeyProgress = document.getElementById("journeyProgress");
+    const prevJourneyBtn = document.getElementById("prevJourneyBtn");
+    const nextJourneyBtn = document.getElementById("nextJourneyBtn");
+
+    function renderJourneyStep() {
+        const step = journeySteps[currentJourneyIndex];
+        const total = journeySteps.length;
+        const stepNumber = currentJourneyIndex + 1;
+        journeyStepLabel.textContent = `Step ${stepNumber} of ${total}`;
+        journeyPhaseLabel.textContent = step.phase;
+        journeyTitle.textContent = step.title;
+        journeyText.textContent = step.text;
+
+        journeyBullets.innerHTML = "";
+        step.bullets.forEach(b => {
+            const li = document.createElement("li");
+            li.textContent = b;
+            journeyBullets.appendChild(li);
+        });
+
+        journeyMockTag.textContent = step.mockTag;
+        journeyMockDate.textContent = step.mockDate;
+        journeyMockBudget.textContent = step.mockBudget;
+        journeyMockStatus.textContent = step.mockStatus;
+
+        const progressPercent = ((stepNumber - 1) / (total - 1)) * 100;
+        journeyProgress.style.width = progressPercent + "%";
+
+        prevJourneyBtn.disabled = currentJourneyIndex === 0;
+        nextJourneyBtn.disabled = currentJourneyIndex === total - 1;
+        nextJourneyBtn.textContent = currentJourneyIndex === total - 1 ? "End of journey" : "Next";
+    }
+
+    prevJourneyBtn.addEventListener("click", () => {
+        if (currentJourneyIndex > 0) {
+            currentJourneyIndex--;
+            renderJourneyStep();
+        }
+    });
+
+    nextJourneyBtn.addEventListener("click", () => {
+        if (currentJourneyIndex < journeySteps.length - 1) {
+            currentJourneyIndex++;
+            renderJourneyStep();
+        }
+    });
+
+    renderJourneyStep();
+</script>
+
+</body>
+</html>
